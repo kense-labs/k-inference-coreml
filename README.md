@@ -1,6 +1,6 @@
 # k-inference-coreml
 
-K1725 · 苹果推理后端 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1725 · 苹果推理后端 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 确定性图算子推理执行器（CoreML 风格：SCALE / ADD_BIAS / RELU），遇不支持算子报告节点下标并保证复测一致。
 
@@ -11,7 +11,7 @@ K1725 · 苹果推理后端 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import inference_coreml;`：
 
 ```sh
-k add kense-labs/k-inference-coreml --version "^0.1.0"
+k add kense-labs/k-inference-coreml --version "^0.1.1"
 k lock
 k audit
 ```
