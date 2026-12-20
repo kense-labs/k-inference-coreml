@@ -1,7 +1,7 @@
 namespace inference_coreml;
 
 import std;
-import .internal.core;
+import .internal.inference_coreml_core;
 
 struct CoremlOut {
     ok:          bool = false,
@@ -29,7 +29,7 @@ fn run_prediction(ops: const i64[:], params: const f64[:], input: f64) -> Coreml
         if op < 0 || op > 2 {
             return CoremlOut { ok: false, rc: 2, failed_node: i, nodes_run: i, output: 0.0 };
         }
-        cur = core::apply_node(op, cur, params[i]);
+        cur = inference_coreml_core::apply_node(op, cur, params[i]);
     }
     return CoremlOut { ok: true, rc: 0, failed_node: -1, nodes_run: n, output: cur };
 }

@@ -1,4 +1,4 @@
-namespace core;
+namespace inference_coreml_core;
 
 import std;
 
