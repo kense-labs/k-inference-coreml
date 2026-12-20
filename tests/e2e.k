@@ -13,5 +13,11 @@ fn main() {
     let bad = inference_coreml::run_prediction(bad_ops[..], ps[..], 1.0);
     assert(!bad.ok && bad.rc == 2 && bad.failed_node == 1);
     assert(inference_coreml::coreml_diagnostic(bad.rc) == "unsupported operator node in model");
+
+    var empty_ops: i64[>..] = [];
+    let b1 = inference_coreml::run_prediction(empty_ops[..], ps[..], 1.0);
+    assert(!b1.ok && b1.rc == 1);
+    assert(inference_coreml::coreml_diagnostic(0) == "ok");
+    assert(inference_coreml::coreml_diagnostic(1) == "empty or mismatched model graph");
     print("E2E OK");
 }
